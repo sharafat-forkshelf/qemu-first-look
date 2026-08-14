@@ -1,0 +1,73 @@
+NayemaOS v1.1 Build and Run Instructions
+
+REQUIREMENTS:
+- NASM assembler installed and available on PATH
+- QEMU (qemu-system-x86_64) installed and available on PATH
+
+QUICK START:
+1. Open a terminal in c:\Users\Nayema\Documents\NayemaOS\NayemaOS
+2. Run: run.bat
+
+OR BUILD MANUALLY:
+1. Assemble bootloader:
+   nasm -f bin boot\boot.asm -o boot\boot.bin
+
+2. Assemble kernel:
+   nasm -f bin kernel\kernel.asm -o kernel\kernel.bin
+
+3. Create disk image:
+   copy /b boot\boot.bin+kernel\kernel.bin boot.bin
+
+4. Run in QEMU:
+   qemu-system-x86_64 -drive format=raw,file=boot.bin
+
+NEW FEATURES IN v1.1:
+✓ Enhanced ASCII splash screen on boot
+✓ Improved UI with borders and color coding
+✓ New personal productivity modules
+✓ TODO list manager
+✓ Personal statistics tracking
+✓ System time/date display
+✓ Weather information module
+✓ User profile management
+✓ Better help system with categorized commands
+
+AVAILABLE COMMANDS:
+
+PERSONAL MODULES:
+- study      Study Intelligence (plans, Pomodoro, weak subjects)
+- plan       Daily Life Planner (schedule, exam countdown)
+- notes      Smart Notes System (notes, tags, summaries)
+- prayer     Prayer Dashboard (prayer times, Quran tracking)
+- habit      Habit Tracker (streaks, daily status)
+- ai         AI Assistant (hints, summarization)
+
+PRODUCTIVITY:
+- todo       TODO List Manager (tasks, completion status)
+- stats      Personal Statistics (study hours, streaks, metrics)
+- time       System Time & Date (current time, timezone, uptime)
+- weather    Weather Information (location, temp, conditions)
+- profile    User Profile (name, goals, achievements)
+- focus      Focus Mode (Pomodoro-based deep work)
+
+SYSTEM:
+- help       Show all available commands
+- info       System information and modules
+- mem        Memory and heap information
+- ls         List built-in smart files
+- cat        View file contents (cat math_notes, etc.)
+- clear      Clear the screen
+- echo       Echo text to output
+
+CONTROL:
+- alloc      Allocate heap memory (alloc 1024)
+- reboot     Restart the system
+- shutdown   Shutdown the OS
+
+NOTES:
+- This project uses BIOS-based real mode
+- All data is stored in RAM filesystem
+- Data persists during session but is lost on reboot (educational OS)
+- If NASM is not installed: https://www.nasm.us/
+- If QEMU is not installed: https://www.qemu.org/
+- Press Ctrl+C in terminal to exit QEMU
